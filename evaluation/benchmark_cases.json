@@ -1,0 +1,110 @@
+[
+  {
+    "case_id": "bench_01_strong_fresher_python",
+    "profile_type": "Fresher",
+    "expected_band": "Strong",
+    "expected_rank_group": 4,
+    "notes": "Direct overlap in Python, Flask, SQL, pytest, Git, and REST APIs.",
+    "resume_text": "Professional Summary\nCS graduate experienced in Python, Flask REST APIs, SQL, Git, and pytest.\nTechnical Skills\nPython, Flask, REST APIs, SQL, SQLite, PostgreSQL, Git, Pytest, Data Structures & Algorithms\nProjects\n- Built RESTful web services with Flask and PostgreSQL for student library management.\n- Wrote 35 unit tests in pytest and collaborated using Git pull requests.\nEducation\nB.Tech Computer Science, 2026",
+    "jd_text": "Role: Junior Python Backend Developer\nRequired Skills:\n- Bachelor's degree in Computer Science\n- Strong Python programming and Data Structures & Algorithms\n- Experience building REST APIs with Flask or FastAPI\n- Working knowledge of SQL databases like PostgreSQL\n- Familiarity with Git version control and pytest unit testing"
+  },
+  {
+    "case_id": "bench_02_strong_aiml_student",
+    "profile_type": "Student",
+    "expected_band": "Strong",
+    "expected_rank_group": 4,
+    "notes": "AI/ML student matching NLP, PyTorch, Scikit-learn, Sentence Transformers, Streamlit.",
+    "resume_text": "Professional Summary\nAI/ML student specializing in NLP, semantic similarity, and PyTorch models.\nTechnical Skills\nPython, PyTorch, Natural Language Processing, Sentence Transformers, Scikit-learn, Pandas, NumPy, Streamlit\nProjects\n- Built a semantic text matching app with Sentence-BERT embeddings, cosine similarity, and Streamlit.\n- Benchmarked TF-IDF baseline against dense transformer models in Python.\nEducation\nB.E. Artificial Intelligence & Data Science",
+    "jd_text": "Role: NLP / Machine Learning Intern\nRequired Skills:\n- Strong Python, NumPy, Pandas, and Scikit-learn\n- Experience with Natural Language Processing and Sentence Transformers\n- Familiarity with PyTorch and cosine similarity retrieval\n- Ability to build interactive demos in Streamlit and compare against TF-IDF"
+  },
+  {
+    "case_id": "bench_03_strong_experienced_swe",
+    "profile_type": "Experienced",
+    "expected_band": "Strong",
+    "expected_rank_group": 4,
+    "notes": "Experienced full-stack engineer matching React, TypeScript, FastAPI, PostgreSQL, Docker, Kubernetes, AWS.",
+    "resume_text": "Professional Summary\nSenior Software Engineer with 5 years building cloud web systems.\nTechnical Skills\nPython, TypeScript, React, FastAPI, PostgreSQL, Redis, Docker, Kubernetes, AWS, CI/CD, GitHub Actions\nWork Experience\n- Architected FastAPI microservices and React TypeScript dashboards deployed on AWS Kubernetes clusters.\n- Managed PostgreSQL databases, Redis caching, and automated CI/CD pipelines with GitHub Actions.\nEducation\nB.E. Computer Science",
+    "jd_text": "Role: Senior Full-Stack Engineer\nRequired Skills:\n- 4+ years building web applications with React, TypeScript, and Python FastAPI\n- Experience with PostgreSQL, Redis, Docker, Kubernetes, and AWS\n- Strong CI/CD automation using GitHub Actions"
+  },
+  {
+    "case_id": "bench_04_good_paraphrased_backend",
+    "profile_type": "Fresher",
+    "expected_band": "Good",
+    "expected_rank_group": 3,
+    "notes": "Paraphrased backend experience ('web endpoints', 'containerized deployment', 'automated regression checks') testing semantic understanding beyond exact TF-IDF tokens.",
+    "resume_text": "Professional Summary\nSoftware graduate focused on server-side application engineering.\nTechnical Skills\nPython, FastAPI, PostgreSQL, Docker, Pytest, Git\nProjects\n- Engineered JSON HTTP web endpoints in Python to process user orders and store records in relational tables.\n- Packaged backend services in lightweight containers and ran automated regression checks before every merge.\nEducation\nB.Tech Computer Science",
+    "jd_text": "Role: Backend API Engineer\nRequired Skills:\n- Build scalable RESTful microservices and server-side API routes in Python\n- Persist structured data in relational SQL databases\n- Deploy services using Docker containerization and automated CI/CD testing\nPreferred:\n- Experience with Kubernetes or AWS"
+  },
+  {
+    "case_id": "bench_05_good_data_analyst",
+    "profile_type": "Fresher",
+    "expected_band": "Good",
+    "expected_rank_group": 3,
+    "notes": "Data analyst matching SQL, Pandas, Excel, Power BI; missing Tableau/A-B testing.",
+    "resume_text": "Professional Summary\nData Analyst skilled in SQL, Excel, Python Pandas, and Power BI.\nTechnical Skills\nSQL, Microsoft Excel, Pandas, NumPy, Power BI, Data Visualization, Data Analysis\nProjects\n- Cleaned 80,000 customer records using Pandas and SQL JOINs to uncover retention trends.\n- Created interactive Power BI executive dashboards tracking monthly sales.\nEducation\nB.Sc Statistics",
+    "jd_text": "Role: Junior Data Analyst\nRequired Skills:\n- Strong SQL querying and Microsoft Excel reporting\n- Python Pandas for data cleaning and exploratory data analysis\n- Dashboard creation in Power BI or Tableau\n- Statistical hypothesis testing and A/B testing analysis"
+  },
+  {
+    "case_id": "bench_06_good_paraphrased_ml",
+    "profile_type": "Student",
+    "expected_band": "Good",
+    "expected_rank_group": 3,
+    "notes": "Paraphrased ML resume ('predictive modeling', 'vector representations of text') vs JD asking for 'supervised learning' and 'semantic embeddings'.",
+    "resume_text": "Professional Summary\nFinal-year student working on applied machine learning and text analytics.\nTechnical Skills\nPython, Scikit-learn, PyTorch, Pandas, Natural Language Processing\nProjects\n- Trained predictive classification models to categorize support tickets using vector representations of text.\n- Measured precision, recall, and latency on held-out validation splits.\nEducation\nB.Tech IT",
+    "jd_text": "Role: Applied ML Engineer (Junior)\nRequired Skills:\n- Experience training supervised learning classifiers in Python and Scikit-learn\n- Familiarity with semantic embeddings for text categorization\n- Rigorous validation metrics and error analysis\nPreferred:\n- Docker and FastAPI serving"
+  },
+  {
+    "case_id": "bench_07_partial_frontend_to_fullstack",
+    "profile_type": "Fresher",
+    "expected_band": "Partial",
+    "expected_rank_group": 2,
+    "notes": "Frontend student (React, HTML/CSS, JS) applying to Backend-heavy Python/AWS/Kubernetes role.",
+    "resume_text": "Professional Summary\nFrontend developer focused on responsive user interfaces.\nTechnical Skills\nHTML, CSS, JavaScript, React, Git\nProjects\n- Built a portfolio website and weather dashboard in React consuming public JSON APIs.\n- Styled mobile-friendly layouts using Tailwind CSS.\nEducation\nB.Sc Computer Science",
+    "jd_text": "Role: Backend Cloud Engineer\nRequired Skills:\n- Python, FastAPI, and PostgreSQL database schema design\n- Docker, Kubernetes, AWS infrastructure, and CI/CD pipelines\n- Automated unit testing with pytest\nPreferred:\n- React familiarity"
+  },
+  {
+    "case_id": "bench_08_partial_java_to_data_science",
+    "profile_type": "Experienced",
+    "expected_band": "Partial",
+    "expected_rank_group": 2,
+    "notes": "Experienced Java backend engineer applying to NLP Data Scientist role (shares engineering discipline & SQL, lacks Python/PyTorch/NLP/Stats).",
+    "resume_text": "Professional Summary\nSoftware Engineer with 3 years building enterprise Java microservices.\nTechnical Skills\nJava, Spring Boot, SQL, MySQL, REST APIs, Docker, Git, Unit Testing\nWork Experience\n- Developed Spring Boot REST APIs and MySQL queries for high-volume banking workflows.\n- Containerized services with Docker and mentored junior developers.\nEducation\nB.E. Software Engineering",
+    "jd_text": "Role: Data Scientist (NLP)\nRequired Skills:\n- Python, Pandas, NumPy, and Scikit-learn\n- Deep Learning with PyTorch and Hugging Face Transformers\n- Natural Language Processing and Statistical hypothesis testing\n- SQL data extraction"
+  },
+  {
+    "case_id": "bench_09_partial_student_early",
+    "profile_type": "Student",
+    "expected_band": "Partial",
+    "expected_rank_group": 2,
+    "notes": "First-year student with C++, basic Python, HTML applying to Junior Data Engineer role.",
+    "resume_text": "Professional Summary\nFirst-year Computer Science student learning programming and problem solving.\nTechnical Skills\nC++, Python, HTML, CSS, Git\nProjects\n- Solved 60 algorithmic problems in C++ and built a simple CLI calculator in Python.\nEducation\nB.Tech Computer Science (First Year)",
+    "jd_text": "Role: Junior Data Engineer\nRequired Skills:\n- Python and SQL for ETL data pipelines\n- PostgreSQL, Docker, and cloud storage (AWS S3)\n- Data cleaning with Pandas and automated testing"
+  },
+  {
+    "case_id": "bench_10_low_non_tech_to_ml",
+    "profile_type": "Experienced",
+    "expected_band": "Low",
+    "expected_rank_group": 1,
+    "notes": "Non-technical retail/operations manager applying to Deep Learning Engineer role.",
+    "resume_text": "Professional Summary\nRetail Store Manager with 5 years overseeing branch inventory, customer service, and staff scheduling.\nTechnical Skills\nMicrosoft Excel, Staff Training, Inventory Audits, Vendor Management, Point of Sale\nWork Experience\n- Managed a 14-person retail store team, weekly shift rosters, and monthly stock reconciliation.\n- Improved customer checkout satisfaction through faster floor coordination.\nEducation\nBachelor of Commerce",
+    "jd_text": "Role: Deep Learning NLP Engineer\nRequired Skills:\n- Python, PyTorch, and Hugging Face Transformers\n- Natural Language Processing and Sentence Embeddings\n- FastAPI model serving, Docker, and Kubernetes deployment"
+  },
+  {
+    "case_id": "bench_11_low_graphic_designer_to_devops",
+    "profile_type": "Fresher",
+    "expected_band": "Low",
+    "expected_rank_group": 1,
+    "notes": "Graphic/print designer applying to Cloud DevOps Engineer role.",
+    "resume_text": "Professional Summary\nCreative Graphic Designer specializing in brand identity, typography, and print brochures.\nTechnical Skills\nAdobe Photoshop, Illustrator, Figma, Typography, Layout Design, Social Media Graphics\nProjects\n- Designed event posters, logo systems, and packaging mockups for local businesses.\nEducation\nB.A. Visual Communication",
+    "jd_text": "Role: Cloud DevOps Engineer\nRequired Skills:\n- Linux administration, Bash scripting, Docker, and Kubernetes\n- AWS cloud infrastructure and CI/CD pipelines with GitHub Actions\n- Python automation and PostgreSQL operations"
+  },
+  {
+    "case_id": "bench_12_low_finance_to_frontend",
+    "profile_type": "Experienced",
+    "expected_band": "Low",
+    "expected_rank_group": 1,
+    "notes": "Accounting specialist applying to React/TypeScript Frontend Engineer role.",
+    "resume_text": "Professional Summary\nSenior Accountant with 4 years in tax compliance, ledger auditing, and payroll reconciliation.\nTechnical Skills\nMicrosoft Excel, Financial Auditing, Tax Compliance, Accounts Payable, Tally\nWork Experience\n- Prepared quarterly financial statements, GST filings, and vendor invoice reconciliations.\nEducation\nM.Com Accounting & Finance",
+    "jd_text": "Role: Frontend React Engineer\nRequired Skills:\n- React, TypeScript, JavaScript (ES6+), and modern HTML/CSS\n- State management, REST API integration, and automated frontend testing\n- Git collaboration and responsive UI design"
+  }
+]

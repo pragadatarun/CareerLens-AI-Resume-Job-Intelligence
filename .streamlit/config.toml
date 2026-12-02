@@ -1,0 +1,43 @@
+[server]
+headless = true
+
+[theme]
+base = "dark"
+primaryColor = "#0284C7"
+backgroundColor = "#060913"
+secondaryBackgroundColor = "#0D1426"
+codeBackgroundColor = "#0A1020"
+textColor = "#E2E8F0"
+linkColor = "#22D3EE"
+borderColor = "#1E293B"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "12px"
+buttonRadius = "10px"
+linkUnderline = false
+
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 15
+baseFontWeight = 400
+headingFontSizes = ["30px", "22px", "18px", "16px", "14px", "12px"]
+headingFontWeights = [700, 600, 600, 600, 500, 500]
+
+blueColor = "#3B82F6"
+violetColor = "#8B5CF6"
+greenColor = "#10B981"
+orangeColor = "#F59E0B"
+redColor = "#F43F5E"
+grayColor = "#94A3B8"
+
+chartCategoricalColors = ["#22D3EE", "#3B82F6", "#8B5CF6", "#10B981", "#F59E0B", "#F43F5E", "#94A3B8"]
+chartSequentialColors = ["#060913", "#0D1426", "#132144", "#173364", "#1D4ED8", "#2563EB", "#0284C7", "#06B6D4", "#22D3EE", "#67E8F9"]
+
+[theme.sidebar]
+backgroundColor = "#070B17"
+secondaryBackgroundColor = "#0F172A"
+codeBackgroundColor = "#0A1020"
+textColor = "#E2E8F0"
+borderColor = "#1E293B"
+primaryColor = "#22D3EE"
