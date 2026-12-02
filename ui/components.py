@@ -144,8 +144,8 @@ def render_animated_score_card(
                     <p style="margin:0 0 0.55rem 0; color:#E2E8F0; font-size:0.94rem; line-height:1.5;">
                         {html.escape(summary)}
                     </p>
-                    <div class="cl-progress-track">
-                        <div class="cl-progress-fill" style="width:{clamped:.1f}%; background:linear-gradient(90deg, #3B82F6, {accent});"></div>
+                    <div class="cl-progress-track" style="display:block; width:100%; height:9px; border-radius:999px; background:rgba(30,41,59,0.92); overflow:hidden;">
+                        <div class="cl-progress-fill" style="display:block; width:{clamped:.1f}%; height:9px; border-radius:999px; background:linear-gradient(90deg, #3B82F6, {accent});"></div>
                     </div>
                 </div>
             </div>

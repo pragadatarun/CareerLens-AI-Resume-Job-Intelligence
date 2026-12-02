@@ -30,10 +30,9 @@ has_match = st.session_state.get("match_result") is not None
 
 # Primary action CTA bar
 with st.container(border=True):
-    col_cta1, col_cta2, col_cta3 = st.columns([1.4, 1.2, 1.4], vertical_alignment="center")
-    with col_cta1:
-        st.markdown("**:material/rocket_launch: Ready to analyze your career fit?**")
-        st.caption("Upload a PDF, DOCX, or TXT resume—processed privately in memory.")
+    st.markdown("**:material/rocket_launch: Ready to analyze your career fit?**")
+    st.caption("Upload a PDF, DOCX, or TXT resume—processed privately in memory.")
+    col_cta2, col_cta3 = st.columns(2)
     with col_cta2:
         if st.button(
             "Begin Resume Analysis",
@@ -106,7 +105,7 @@ if has_resume or has_match:
                 )
                 donut = (
                     alt.Chart(skill_df)
-                    .mark_arc(innerRadius=36, outerRadius=58)
+                    .mark_arc(innerRadius=34, outerRadius=56)
                     .encode(
                         theta=alt.Theta("Count:Q"),
                         color=alt.Color(
@@ -115,11 +114,18 @@ if has_resume or has_match:
                                 domain=["Matched", "Partial", "Missing"],
                                 range=["#10B981", "#F59E0B", "#F43F5E"],
                             ),
-                            legend=alt.Legend(orient="bottom", labelColor="#E2E8F0", title=None, labelLimit=130),
+                            legend=alt.Legend(
+                                orient="bottom",
+                                columns=3,
+                                symbolSize=70,
+                                labelFontSize=11,
+                                labelColor="#E2E8F0",
+                                title=None,
+                            ),
                         ),
                         tooltip=["Status", "Count"],
                     )
-                    .properties(height=165, padding={"left": 6, "right": 10, "top": 4, "bottom": 8})
+                    .properties(height=165, padding={"left": 4, "right": 4, "top": 4, "bottom": 6})
                     .configure_view(strokeWidth=0)
                     .configure(background="transparent")
                 )

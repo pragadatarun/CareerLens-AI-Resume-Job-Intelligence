@@ -139,26 +139,26 @@ with col_c1:
         )
         comp_df = pd.DataFrame(
             [
-                {"Method": "Sentence-BERT (Semantic)", "Score (%)": match.semantic_score},
-                {"Method": "Skill Taxonomy Coverage", "Score (%)": match.skill_score},
-                {"Method": "Overall CareerLens", "Score (%)": match.overall_score},
-                {"Method": "TF-IDF (Keyword Baseline)", "Score (%)": match.tfidf_baseline.document_similarity_pct},
+                {"Method": "SBERT", "Score": match.semantic_score},
+                {"Method": "Skills", "Score": match.skill_score},
+                {"Method": "Overall", "Score": match.overall_score},
+                {"Method": "TF-IDF", "Score": match.tfidf_baseline.document_similarity_pct},
             ]
         )
         chart = (
             alt.Chart(comp_df)
-            .mark_bar(cornerRadiusEnd=7, height=24)
+            .mark_bar(cornerRadiusEnd=7, height=22)
             .encode(
-                x=alt.X("Score (%):Q", scale=alt.Scale(domain=[0, 100]), axis=alt.Axis(labelColor="#94A3B8", titleColor="#94A3B8", gridColor="rgba(148,163,184,0.12)")),
-                y=alt.Y("Method:N", sort=None, title=None, axis=alt.Axis(labelColor="#F8FAFC", labelLimit=180)),
+                x=alt.X("Score:Q", title="Match %", scale=alt.Scale(domain=[0, 100]), axis=alt.Axis(labelColor="#94A3B8", titleColor="#94A3B8", gridColor="rgba(148,163,184,0.12)")),
+                y=alt.Y("Method:N", sort=None, title=None, axis=alt.Axis(labelColor="#F8FAFC", labelLimit=72)),
                 color=alt.Color(
                     "Method:N",
                     legend=None,
                     scale=alt.Scale(range=["#22D3EE", "#3B82F6", "#10B981", "#8B5CF6"]),
                 ),
-                tooltip=["Method", "Score (%)"],
+                tooltip=["Method", "Score"],
             )
-            .properties(height=210, padding={"left": 4, "right": 14, "top": 6, "bottom": 12})
+            .properties(height=210, padding={"left": 4, "right": 10, "top": 6, "bottom": 10})
             .configure_view(strokeWidth=0)
             .configure(background="transparent")
         )
@@ -170,27 +170,34 @@ with col_c2:
         st.caption("Breakdown of every requirement extracted from the target job posting.")
         req_df = pd.DataFrame(
             [
-                {"Status": "Strong Match", "Count": len(match.strong_matches)},
-                {"Status": "Partial Match", "Count": len(match.partial_matches)},
-                {"Status": "Missing / Weak", "Count": len(match.missing_requirements)},
+                {"Status": "Strong", "Count": len(match.strong_matches)},
+                {"Status": "Partial", "Count": len(match.partial_matches)},
+                {"Status": "Missing", "Count": len(match.missing_requirements)},
             ]
         )
         req_chart = (
             alt.Chart(req_df)
-            .mark_arc(innerRadius=44, outerRadius=72)
+            .mark_arc(innerRadius=42, outerRadius=68)
             .encode(
                 theta=alt.Theta("Count:Q"),
                 color=alt.Color(
                     "Status:N",
                     scale=alt.Scale(
-                        domain=["Strong Match", "Partial Match", "Missing / Weak"],
+                        domain=["Strong", "Partial", "Missing"],
                         range=["#10B981", "#F59E0B", "#F43F5E"],
                     ),
-                    legend=alt.Legend(orient="bottom", labelColor="#F8FAFC", title=None, labelLimit=140),
+                    legend=alt.Legend(
+                        orient="bottom",
+                        columns=3,
+                        symbolSize=70,
+                        labelFontSize=11,
+                        labelColor="#F8FAFC",
+                        title=None,
+                    ),
                 ),
                 tooltip=["Status", "Count"],
             )
-            .properties(height=210, padding={"left": 6, "right": 10, "top": 6, "bottom": 10})
+            .properties(height=210, padding={"left": 4, "right": 4, "top": 6, "bottom": 8})
             .configure_view(strokeWidth=0)
             .configure(background="transparent")
         )
