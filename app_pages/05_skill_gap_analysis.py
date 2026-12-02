@@ -103,7 +103,7 @@ with col_chart:
                 ),
                 tooltip=["Status", "Skills"],
             )
-            .properties(height=185)
+            .properties(height=195, padding={"left": 6, "right": 12, "top": 6, "bottom": 10})
             .configure_view(strokeWidth=0)
             .configure(background="transparent")
         )

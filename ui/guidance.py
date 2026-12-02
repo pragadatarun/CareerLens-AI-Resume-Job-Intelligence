@@ -7,7 +7,7 @@ import html
 import streamlit as st
 
 from core.embeddings import clear_embedding_cache
-from ui.components import get_session_store, is_local_model_ready, load_brand_svg
+from ui.components import get_session_store, is_local_model_ready, load_favicon_data_uri
 
 
 def render_page_hero(
@@ -63,7 +63,7 @@ def render_next_step_card(
 ) -> None:
     """Give the user an unambiguous next action to continue the workflow."""
     with st.container(border=True):
-        col_text, col_btn = st.columns([3, 1], vertical_alignment="center")
+        col_text, col_btn = st.columns([2.1, 1.2], vertical_alignment="center")
         with col_text:
             st.markdown(f"**Next step: {heading}**")
             st.caption(description)
@@ -82,13 +82,16 @@ def clear_active_user_data() -> None:
 def render_sidebar_panel() -> None:
     """Render unified CareerLens branding, workflow progress, model status, and privacy controls."""
     with st.sidebar:
-        icon_svg = load_brand_svg("careerlens_icon.svg").replace(
-            'width="128" height="128"', 'width="38" height="38"'
+        icon_uri = load_favicon_data_uri()
+        icon_img = (
+            f'<img src="{icon_uri}" width="38" height="38" alt="CareerLens" style="display:block; border-radius:9px;" />'
+            if icon_uri
+            else ""
         )
         st.html(
             f"""
             <div style="display:flex; align-items:center; gap:0.65rem; padding:0.45rem 0.6rem; border-radius:12px; background:rgba(16,26,48,0.85); border:1px solid rgba(34,211,238,0.22); margin-bottom:0.65rem;">
-                <div>{icon_svg}</div>
+                <div>{icon_img}</div>
                 <div>
                     <div style="font-size:1.05rem; font-weight:700; color:#F8FAFC; line-height:1.1;">
                         Career<span style="color:#22D3EE;">Lens</span>

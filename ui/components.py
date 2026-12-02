@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import html
 from pathlib import Path
 
@@ -56,6 +57,15 @@ def load_brand_svg(svg_name: str) -> str:
     return ""
 
 
+@st.cache_data
+def load_favicon_data_uri() -> str:
+    """Return a base64 data URI for favicon.png (safe inside st.html without SVG sanitization)."""
+    if FAVICON_PATH.is_file():
+        b64 = base64.b64encode(FAVICON_PATH.read_bytes()).decode("ascii")
+        return f"data:image/png;base64,{b64}"
+    return ""
+
+
 _COLOR_HEX = {
     "green": ("#10B981", "rgba(16, 185, 129, 0.40)", "rgba(16, 185, 129, 0.14)"),
     "cyan": ("#22D3EE", "rgba(34, 211, 238, 0.40)", "rgba(34, 211, 238, 0.14)"),
@@ -67,15 +77,19 @@ _COLOR_HEX = {
 
 
 def render_brand_hero() -> None:
-    """Render the flagship CareerLens hero with SVG brand mark, tagline, and mission."""
-    icon_svg = load_brand_svg("careerlens_icon.svg")
-    # Scale inline SVG neatly to 58px for the hero lockup
-    icon_inline = icon_svg.replace('width="128" height="128"', 'width="58" height="58"')
+    """Render the flagship CareerLens hero with crisp brand icon, tagline, and mission."""
+    icon_uri = load_favicon_data_uri()
+    icon_html = (
+        f'<img src="{icon_uri}" width="60" height="60" alt="CareerLens Logo" '
+        'style="display:block; border-radius:14px; box-shadow:0 6px 20px rgba(34,211,238,0.22);" />'
+        if icon_uri
+        else ""
+    )
     st.html(
         f"""
         <div class="cl-brand-hero">
             <div class="cl-brand-lockup">
-                <div>{icon_inline}</div>
+                <div>{icon_html}</div>
                 <div>
                     <div class="cl-brand-name">Career<span>Lens</span></div>
                     <div class="cl-brand-tagline">Analyze. Match. Grow.</div>
@@ -101,45 +115,38 @@ def render_animated_score_card(
     summary: str,
     color_token: str = "cyan",
 ) -> None:
-    """Render an animated SVG circular gauge + score counter with plain-English explanation."""
+    """Render a CSS conic-gradient circular gauge + animated progress bar with plain-English text."""
     clamped = max(0.0, min(100.0, score_pct))
-    target_int = round(clamped)
     accent, border_rgba, glow_rgba = _COLOR_HEX.get(color_token, _COLOR_HEX["cyan"])
-
-    radius = 48.0
-    circumference = 2.0 * 3.14159265 * radius
-    offset = circumference * (1.0 - clamped / 100.0)
 
     st.html(
         f"""
-        <div class="cl-score-card" style="--cl-target:{target_int}; --cl-accent:{accent}; --cl-accent-border:{border_rgba}; --cl-accent-glow:{glow_rgba}; --cl-circ:{circumference:.2f}; --cl-offset:{offset:.2f};">
-            <div style="font-size:0.84rem; color:#94A3B8; font-weight:600; margin-bottom:0.65rem; letter-spacing:0.02em;">
+        <div class="cl-score-card" style="--cl-accent:{accent}; --cl-accent-border:{border_rgba}; --cl-accent-glow:{glow_rgba};">
+            <div style="font-size:0.84rem; color:#94A3B8; font-weight:600; margin-bottom:0.75rem; letter-spacing:0.02em;">
                 {html.escape(title)}
             </div>
             <div class="cl-gauge-wrap">
-                <div class="cl-gauge-svg-box">
-                    <svg viewBox="0 0 116 116" width="116" height="116" aria-hidden="true">
-                        <defs>
-                            <linearGradient id="cl-ring-grad-{target_int}" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#22D3EE"/>
-                                <stop offset="55%" stop-color="{accent}"/>
-                                <stop offset="100%" stop-color="#8B5CF6"/>
-                            </linearGradient>
-                        </defs>
-                        <circle cx="58" cy="58" r="48" fill="none" stroke="rgba(30,41,59,0.9)" stroke-width="10"/>
-                        <circle class="cl-gauge-ring-fg" cx="58" cy="58" r="48" fill="none"
-                                stroke="url(#cl-ring-grad-{target_int})" stroke-width="10"
-                                stroke-linecap="round" transform="rotate(-90 58 58)"/>
-                    </svg>
-                    <div class="cl-score-number" aria-label="{clamped:.1f}%"></div>
+                <div style="width:114px; height:114px; border-radius:50%; padding:9px; flex-shrink:0;
+                            background:conic-gradient(from 0deg, #22D3EE 0%, {accent} {clamped:.1f}%, rgba(30,41,59,0.92) {clamped:.1f}% 100%);
+                            box-shadow:0 0 22px {glow_rgba};">
+                    <div style="width:100%; height:100%; border-radius:50%; background:#0B1020;
+                                display:flex; align-items:center; justify-content:center;
+                                border:1px solid rgba(248,250,252,0.06);">
+                        <span style="font-size:1.45rem; font-weight:700; color:{accent}; letter-spacing:-0.02em;">
+                            {clamped:.1f}%
+                        </span>
+                    </div>
                 </div>
                 <div style="flex:1; min-width:190px;">
-                    <div style="display:inline-block; padding:0.22rem 0.7rem; border-radius:999px; font-size:0.85rem; font-weight:600; color:{accent}; background:rgba(15,23,42,0.85); border:1px solid {border_rgba}; margin-bottom:0.45rem;">
+                    <div style="display:inline-block; padding:0.22rem 0.72rem; border-radius:999px; font-size:0.85rem; font-weight:600; color:{accent}; background:rgba(15,23,42,0.88); border:1px solid {border_rgba}; margin-bottom:0.45rem;">
                         {html.escape(band_label)}
                     </div>
-                    <p style="margin:0; color:#E2E8F0; font-size:0.94rem; line-height:1.5;">
+                    <p style="margin:0 0 0.55rem 0; color:#E2E8F0; font-size:0.94rem; line-height:1.5;">
                         {html.escape(summary)}
                     </p>
+                    <div class="cl-progress-track">
+                        <div class="cl-progress-fill" style="width:{clamped:.1f}%; background:linear-gradient(90deg, #3B82F6, {accent});"></div>
+                    </div>
                 </div>
             </div>
         </div>

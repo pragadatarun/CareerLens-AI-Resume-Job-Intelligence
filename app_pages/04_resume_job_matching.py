@@ -158,7 +158,7 @@ with col_c1:
                 ),
                 tooltip=["Method", "Score (%)"],
             )
-            .properties(height=205)
+            .properties(height=210, padding={"left": 4, "right": 14, "top": 6, "bottom": 12})
             .configure_view(strokeWidth=0)
             .configure(background="transparent")
         )
@@ -177,7 +177,7 @@ with col_c2:
         )
         req_chart = (
             alt.Chart(req_df)
-            .mark_arc(innerRadius=46, outerRadius=78)
+            .mark_arc(innerRadius=44, outerRadius=72)
             .encode(
                 theta=alt.Theta("Count:Q"),
                 color=alt.Color(
@@ -186,11 +186,11 @@ with col_c2:
                         domain=["Strong Match", "Partial Match", "Missing / Weak"],
                         range=["#10B981", "#F59E0B", "#F43F5E"],
                     ),
-                    legend=alt.Legend(orient="right", labelColor="#F8FAFC", title=None),
+                    legend=alt.Legend(orient="bottom", labelColor="#F8FAFC", title=None, labelLimit=140),
                 ),
                 tooltip=["Status", "Count"],
             )
-            .properties(height=205)
+            .properties(height=210, padding={"left": 6, "right": 10, "top": 6, "bottom": 10})
             .configure_view(strokeWidth=0)
             .configure(background="transparent")
         )

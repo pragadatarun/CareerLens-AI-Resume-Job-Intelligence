@@ -106,7 +106,7 @@ if has_resume or has_match:
                 )
                 donut = (
                     alt.Chart(skill_df)
-                    .mark_arc(innerRadius=38, outerRadius=62)
+                    .mark_arc(innerRadius=36, outerRadius=58)
                     .encode(
                         theta=alt.Theta("Count:Q"),
                         color=alt.Color(
@@ -115,11 +115,11 @@ if has_resume or has_match:
                                 domain=["Matched", "Partial", "Missing"],
                                 range=["#10B981", "#F59E0B", "#F43F5E"],
                             ),
-                            legend=alt.Legend(orient="right", labelColor="#E2E8F0", title=None),
+                            legend=alt.Legend(orient="bottom", labelColor="#E2E8F0", title=None, labelLimit=130),
                         ),
                         tooltip=["Status", "Count"],
                     )
-                    .properties(height=150)
+                    .properties(height=165, padding={"left": 6, "right": 10, "top": 4, "bottom": 8})
                     .configure_view(strokeWidth=0)
                     .configure(background="transparent")
                 )
