@@ -7,7 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from core.skills import build_skill_gap_report, extract_jd_skills, extract_skills_from_sections
-from ui.components import render_progress_bar_card, render_skill_badges
+from ui.components import render_progress_bar_card, render_skill_badges, render_wrapped_quote
 from ui.guidance import (
     render_demo_notice,
     render_instructions_box,
@@ -25,7 +25,7 @@ render_demo_notice()
 
 render_instructions_box(
     [
-        "Review Matched skills (confirmed directly in your resume), Partial skills (related tools or implicit context), and Missing skills.",
+        "Review Matched skills (confirmed directly in your resume), Partial skills (related tools or context), and Missing skills.",
         "Focus on Required missing skills first before spending time on Preferred bonus skills.",
         "Follow the Practical Learning Roadmap below to close high-priority gaps.",
     ],
@@ -37,20 +37,20 @@ jd = st.session_state.get("jd_data")
 match = st.session_state.get("match_result")
 
 if resume is None or jd is None:
-    st.warning("Please load both a resume and a job description first so CareerLens can compare skills.", icon=":material/warning:")
-    col1, col2 = st.columns(2)
-    with col1:
-        if resume is None and st.button("Open Resume Analyzer", type="primary", width="stretch"):
-            st.switch_page("app_pages/02_resume_analyzer.py")
-    with col2:
-        if jd is None and st.button("Open Job Analyzer", type="primary", width="stretch"):
-            st.switch_page("app_pages/03_jd_analyzer.py")
+    with st.container(border=True):
+        st.warning("Please load both a resume and a job description first so CareerLens can compare skills.", icon=":material/warning:")
+        col1, col2 = st.columns(2)
+        with col1:
+            if resume is None and st.button("Open Resume Analyzer", type="primary", width="stretch", icon=":material/upload_file:"):
+                st.switch_page("app_pages/02_resume_analyzer.py")
+        with col2:
+            if jd is None and st.button("Open Job Analyzer", type="primary", width="stretch", icon=":material/work:"):
+                st.switch_page("app_pages/03_jd_analyzer.py")
     st.stop()
 
 if match is not None:
     gap = match.skill_gap
 else:
-    # Fast taxonomy + sibling fallback if user jumped directly here before running Page 4 SBERT match
     res_skills = extract_skills_from_sections(resume.sections, resume.raw_text)
     jd_skills, jd_imp = extract_jd_skills(
         jd.mandatory_requirements,
@@ -64,12 +64,12 @@ else:
         icon=":material/info:",
     )
 
-col_score, col_chart = st.columns([1, 1.3])
+col_score, col_chart = st.columns([1, 1.25])
 with col_score:
     render_progress_bar_card(
         label="Weighted Skill Coverage",
         pct=gap.skill_score_pct,
-        caption="Required skills count more heavily than preferred skills; partial matches receive half credit.",
+        caption="Required skills carry higher weight than preferred skills; partial matches receive half credit.",
         color_hex="#22D3EE",
     )
     with st.container(horizontal=True):
@@ -89,10 +89,10 @@ with col_chart:
         )
         chart = (
             alt.Chart(df)
-            .mark_bar(cornerRadiusEnd=6)
+            .mark_bar(cornerRadiusEnd=7, width=42)
             .encode(
-                x=alt.X("Status:N", sort=None, title=None),
-                y=alt.Y("Skills:Q"),
+                x=alt.X("Status:N", sort=None, title=None, axis=alt.Axis(labelColor="#F8FAFC", labelAngle=0)),
+                y=alt.Y("Skills:Q", axis=alt.Axis(labelColor="#94A3B8", titleColor="#94A3B8", gridColor="rgba(148,163,184,0.12)")),
                 color=alt.Color(
                     "Status:N",
                     legend=None,
@@ -103,7 +103,9 @@ with col_chart:
                 ),
                 tooltip=["Status", "Skills"],
             )
-            .properties(height=180)
+            .properties(height=185)
+            .configure_view(strokeWidth=0)
+            .configure(background="transparent")
         )
         st.altair_chart(chart, width="stretch")
 
@@ -137,17 +139,20 @@ def skill_evidence_and_roadmap() -> None:
                     st.write(item.reason)
                     st.markdown(f"**How to learn & demonstrate it:** {item.learning_tip}")
                     if item.jd_evidence:
-                        st.caption(f"Where the job asks for it: \"{item.jd_evidence[0]}\"")
+                        st.caption("Where the job asks for it:")
+                        render_wrapped_quote(item.jd_evidence[0])
                     if item.resume_evidence:
-                        st.caption(f"Related evidence in your resume: \"{item.resume_evidence[0]}\"")
+                        st.caption("Related evidence in your resume:")
+                        render_wrapped_quote(item.resume_evidence[0])
     else:
         st.success("Great coverage! All skills detected in this job description were found in your resume.", icon=":material/verified:")
 
     if gap.matched:
         with st.expander("Inspect evidence for all Matched skills"):
             for item in gap.matched:
-                ev = item.resume_evidence[0] if item.resume_evidence else "Detected in resume"
-                st.markdown(f"- **{item.canonical}** (*{item.jd_importance}*): `{ev}`")
+                st.markdown(f"- **{item.canonical}** (*{item.jd_importance}*)")
+                if item.resume_evidence:
+                    render_wrapped_quote(item.resume_evidence[0])
 
 
 skill_evidence_and_roadmap()

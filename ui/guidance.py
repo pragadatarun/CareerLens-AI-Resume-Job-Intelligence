@@ -1,4 +1,4 @@
-"""Consistent beginner-friendly page headers, instructions, sidebar status, and next steps."""
+"""Consistent beginner-friendly page headers, sidebar branding, instructions, and next steps."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import html
 import streamlit as st
 
 from core.embeddings import clear_embedding_cache
-from ui.components import get_session_store
+from ui.components import get_session_store, is_local_model_ready, load_brand_svg
 
 
 def render_page_hero(
@@ -80,9 +80,28 @@ def clear_active_user_data() -> None:
 
 
 def render_sidebar_panel() -> None:
-    """Show beginner workflow progress and privacy controls in the sidebar."""
+    """Render unified CareerLens branding, workflow progress, model status, and privacy controls."""
     with st.sidebar:
-        st.markdown("### Your progress")
+        icon_svg = load_brand_svg("careerlens_icon.svg").replace(
+            'width="128" height="128"', 'width="38" height="38"'
+        )
+        st.html(
+            f"""
+            <div style="display:flex; align-items:center; gap:0.65rem; padding:0.45rem 0.6rem; border-radius:12px; background:rgba(16,26,48,0.85); border:1px solid rgba(34,211,238,0.22); margin-bottom:0.65rem;">
+                <div>{icon_svg}</div>
+                <div>
+                    <div style="font-size:1.05rem; font-weight:700; color:#F8FAFC; line-height:1.1;">
+                        Career<span style="color:#22D3EE;">Lens</span>
+                    </div>
+                    <div style="font-size:0.68rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#94A3B8; margin-top:2px;">
+                        Analyze · Match · Grow
+                    </div>
+                </div>
+            </div>
+            """
+        )
+
+        st.markdown("**:material/checklist: Workflow progress**")
         has_resume = st.session_state.get("resume_data") is not None
         has_jd = st.session_state.get("jd_data") is not None
         has_match = st.session_state.get("match_result") is not None
@@ -99,9 +118,16 @@ def render_sidebar_panel() -> None:
             st.badge("Demo data active", icon=":material/science:", color="orange")
 
         st.space("small")
-        st.markdown("### Privacy & local AI")
+        st.markdown("**:material/memory: AI engine**")
+        if is_local_model_ready():
+            st.caption(":material/bolt: `all-MiniLM-L6-v2` ready (local CPU)")
+        else:
+            st.caption(":material/cloud_download: `all-MiniLM-L6-v2` cached on CPU at runtime")
+
+        st.space("small")
+        st.markdown("**:material/shield_lock: Privacy controls**")
         st.caption(
-            "Your resume stays in memory on this computer. Raw resume text is never saved to disk."
+            "Resumes stay in temporary memory. Raw text and contact details are never saved to disk."
         )
 
         if st.button("Clear active resume & results", key="sidebar_clear_memory", width="stretch", icon=":material/delete_sweep:"):

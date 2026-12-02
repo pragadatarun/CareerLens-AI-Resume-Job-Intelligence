@@ -25,9 +25,9 @@ render_demo_notice()
 
 render_instructions_box(
     [
-        "Paste the job posting text (or upload a saved TXT/DOCX/PDF job post).",
+        "Paste the job posting text (or upload a saved TXT, DOCX, or PDF job post).",
         "Click Analyze Job Description.",
-        "Review which skills are Must-Have (Required) versus Nice-to-Have (Preferred) so you know what matters most.",
+        "Review Must-Have (Required) versus Nice-to-Have (Preferred) skills so you know what matters most.",
     ],
     example_tip="Include section headings like 'Required Skills' and 'Preferred' when available for sharper separation.",
 )
@@ -51,7 +51,8 @@ with tab_paste:
 
     if submit_jd:
         try:
-            parsed_jd = parse_job_description(jd_input)
+            with st.spinner("Extracting job requirements and skills..."):
+                parsed_jd = parse_job_description(jd_input)
             st.session_state.jd_data = parsed_jd
             st.session_state.match_result = None
             st.toast("Job description analyzed!", icon=":material/check_circle:")
@@ -65,11 +66,12 @@ with tab_file:
 
     if submit_jd_file:
         if jd_file is None:
-            st.warning("Please select a file before clicking Analyze.")
+            st.warning("Please select a file before clicking Analyze.", icon=":material/warning:")
         else:
             try:
-                temp_doc = parse_resume_bytes(jd_file.getvalue(), jd_file.name)
-                parsed_jd = parse_job_description(temp_doc.raw_text)
+                with st.spinner("Reading and structuring uploaded job description..."):
+                    temp_doc = parse_resume_bytes(jd_file.getvalue(), jd_file.name)
+                    parsed_jd = parse_job_description(temp_doc.raw_text)
                 st.session_state.jd_data = parsed_jd
                 st.session_state.match_result = None
                 st.toast("Uploaded job description analyzed!", icon=":material/check_circle:")
@@ -80,7 +82,7 @@ with tab_demo:
     with st.container(border=True):
         demo_map = {p.label: p.profile_id for p in SAMPLE_PROFILES}
         pick = st.selectbox("Pick a sample job description", list(demo_map.keys()), key="jd_demo_pick")
-        if st.button("Load Selected Demo Job Post", key="jd_demo_btn", type="primary"):
+        if st.button("Load Selected Demo Job Post", key="jd_demo_btn", type="primary", icon=":material/play_arrow:"):
             prof = SAMPLE_PROFILE_MAP[demo_map[pick]]
             st.session_state.jd_data = parse_job_description(prof.jd_text)
             st.session_state.match_result = None
@@ -90,7 +92,9 @@ with tab_demo:
 
 jd = st.session_state.get("jd_data")
 if jd is None:
-    st.info("No job description analyzed yet. Paste a job posting or load a Demo job above.", icon=":material/info:")
+    with st.container(border=True):
+        st.markdown("**:material/work_outline: No job description analyzed yet**")
+        st.caption("Paste a job posting, upload a saved JD file, or pick a Demo job above to extract required and preferred skills.")
 else:
     jd_skills, jd_imp = extract_jd_skills(
         jd.mandatory_requirements,

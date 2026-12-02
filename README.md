@@ -1,5 +1,9 @@
 # CareerLens — AI-Powered Resume & Job Intelligence System
 
+![CareerLens Brand Banner](assets/branding/brand_preview.png)
+
+**Live App:** https://careerlens-ai-resume-intelligence.streamlit.app/
+
 CareerLens is a beginner-friendly, CPU-optimized Deep Learning & NLP application built with **Python**, **Streamlit**, **PyTorch**, **Sentence Transformers (`all-MiniLM-L6-v2`)**, and **Scikit-learn**. It helps college students, freshers, and experienced job seekers understand how well their resume aligns with a target job description—providing plain-English explanations, verifiable resume evidence, prioritized skill gap roadmaps, grounded resume improvements, and tailored interview preparation.
 
 ---

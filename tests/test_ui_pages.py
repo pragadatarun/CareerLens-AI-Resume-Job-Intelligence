@@ -123,3 +123,19 @@ def test_end_to_end_sbert_matching_and_pages_five_to_eight():
     at.button(key="sidebar_clear_memory").click().run()
     assert not at.exception
 
+
+def test_branding_assets_exist_and_non_empty():
+    branding = Path(__file__).resolve().parent.parent / "assets" / "branding"
+    expected = [
+        "careerlens_logo.svg",
+        "careerlens_icon.svg",
+        "careerlens_wordmark.svg",
+        "favicon.png",
+        "brand_preview.png",
+    ]
+    for fname in expected:
+        p = branding / fname
+        assert p.is_file(), f"Missing brand asset: {p}"
+        assert p.stat().st_size > 0, f"Empty brand asset: {p}"
+
+

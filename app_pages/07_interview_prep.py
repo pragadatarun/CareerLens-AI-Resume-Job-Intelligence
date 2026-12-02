@@ -24,8 +24,8 @@ render_demo_notice()
 render_instructions_box(
     [
         "Filter questions by Category (Technical, HR & Behavioral, Project-Based) or Difficulty (Beginner, Intermediate, Advanced).",
-        "Try answering each question out loud first, then open 'View Sample Answer & Beginner Tip' to check your structure.",
-        "Pay special attention to Project-Based questions—they come straight from your resume!",
+        "Practice answering each question aloud first, then open 'View sample answer & beginner tip' to check your structure.",
+        "Pay special attention to Project-Based questions—they come directly from lines in your resume!",
     ],
     example_tip="Use STAR (Situation, Task, Action, Result) for HR and project challenge questions.",
 )
@@ -40,7 +40,7 @@ if resume is None and jd is None:
         icon=":material/info:",
     )
 
-# Use cached Sentence-BERT semantic retrieval when a job description is active
+# Use cached Sentence-BERT semantic retrieval whenever a job description is active
 model = None
 if jd is not None:
     model, _ = try_get_model_safe()
@@ -53,10 +53,17 @@ questions, retrieval_mode = generate_interview_prep(
 )
 
 mode_label = (
-    "Sentence-BERT semantic retrieval + skill tags (offline CPU)"
+    "Sentence-BERT semantic retrieval + skill tags (CPU)"
     if retrieval_mode == "semantic_sbert_and_skills"
     else "Skill-tag & keyword retrieval (curated local bank)"
 )
+
+with st.container(horizontal=True):
+    st.metric("Questions prepared", str(len(questions)), border=True)
+    st.metric("Technical", str(sum(1 for q in questions if q.category == "Technical")), border=True)
+    st.metric("HR & Behavioral", str(sum(1 for q in questions if q.category == "HR & Behavioral")), border=True)
+    st.metric("Project-Based", str(sum(1 for q in questions if q.category == "Project-Based")), border=True)
+
 st.caption(f"Question selection engine: **{mode_label}** — zero external paid APIs used.")
 
 
@@ -106,7 +113,7 @@ interview_practice_deck()
 
 render_next_step_card(
     heading="Explore how CareerLens works under the hood",
-    description="View the system architecture, Sentence-BERT vs TF-IDF methodology, privacy model, and evaluation metrics.",
+    description="View the brand identity, system architecture, Sentence-BERT vs TF-IDF methodology, privacy model, and evaluation metrics.",
     button_label="Open About CareerLens",
     target_page_path="app_pages/08_about_careerlens.py",
     key="int_next_about",

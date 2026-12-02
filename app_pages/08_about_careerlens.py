@@ -1,4 +1,4 @@
-"""Page 8 — About CareerLens: Architecture, NLP pipeline, evaluation results & viva notes."""
+"""Page 8 — About CareerLens: Brand identity, architecture, NLP pipeline & evaluation results."""
 
 from __future__ import annotations
 
@@ -17,15 +17,21 @@ from core.config import (
     WEIGHT_SEMANTIC_REQ,
     WEIGHT_SKILL_COVERAGE,
 )
+from ui.components import BRANDING_DIR
 from ui.guidance import render_page_hero
 
 REPORT_PATH = Path(__file__).resolve().parent.parent / "evaluation" / "latest_evaluation_report.json"
+BRAND_PREVIEW = BRANDING_DIR / "brand_preview.png"
 
 render_page_hero(
     title="About CareerLens",
-    purpose="Complete architecture, Deep Learning model details, transparent evaluation metrics, and privacy design.",
+    purpose="Brand identity, system architecture, Deep Learning NLP pipeline, transparent evaluation metrics, and privacy model.",
     badge_text="Documentation & Viva Reference",
 )
+
+if BRAND_PREVIEW.is_file():
+    with st.container(border=True):
+        st.image(str(BRAND_PREVIEW), caption="CareerLens — Analyze. Match. Grow. | Your AI Career Copilot.", width="stretch")
 
 col_obj, col_prob = st.columns(2)
 with col_obj:
@@ -45,10 +51,10 @@ with col_prob:
     with st.container(border=True):
         st.subheader("Deep Learning & NLP pipeline", anchor=False)
         st.markdown(
-            f"1. **Document Parsing:** PyMuPDF (`fitz`) for PDFs (with scanned-PDF OCR detection), `python-docx` for DOCX paragraphs & tables.\n"
-            f"2. **Section & Chunking:** Segments resumes into canonical sections and overlapping ~110-word chunks.\n"
+            f"1. **Document Parsing:** PyMuPDF (`pymupdf`) for PDFs (with scanned-PDF OCR detection), `python-docx` for DOCX paragraphs & tables.\n"
+            f"2. **Section & Chunking:** Segments resumes into canonical sections and crisp bullet-level chunks.\n"
             f"3. **Skill Normalization:** Curated taxonomy with alias mapping and context guards for short tokens (`C`, `R`, `Go`, `AI`).\n"
-            f"4. **Embeddings:** `{EMBEDDING_MODEL_NAME}` (~22M parameters, {EMBEDDING_DIM}-dim L2-normalized vectors) running locally on CPU.\n"
+            f"4. **Embeddings:** `{EMBEDDING_MODEL_NAME}` (~22M parameters, {EMBEDDING_DIM}-dim L2-normalized vectors) running on CPU.\n"
             f"5. **Scoring & Baseline:** `{int(WEIGHT_SEMANTIC_REQ*100)}%` requirement semantic similarity + "
             f"`{int(WEIGHT_SKILL_COVERAGE*100)}%` weighted skill coverage + `{int(WEIGHT_DOC_SIMILARITY*100)}%` full-document context, "
             f"compared side-by-side against Scikit-learn TF-IDF."
@@ -60,7 +66,7 @@ with st.container(border=True):
     with col_a:
         st.markdown("**Frontend & UX**\n- Streamlit multipage (`st.navigation`)\n- Dark navy glassmorphism + reduced-motion CSS\n- Altair interactive charts\n- `@st.fragment` & `st.form` rerun control")
     with col_b:
-        st.markdown("**AI / NLP Backend**\n- PyTorch (CPU-tuned threads)\n- Sentence Transformers (`all-MiniLM-L6-v2`)\n- Scikit-learn (`TfidfVectorizer`)\n- NumPy / SciPy cosine & Spearman metrics")
+        st.markdown("**AI / NLP Backend**\n- PyTorch CPU inference\n- Sentence Transformers (`all-MiniLM-L6-v2`)\n- Scikit-learn (`TfidfVectorizer`)\n- NumPy / SciPy cosine & Spearman metrics")
     with col_c:
         st.markdown("**Storage, Privacy & QA**\n- In-memory resume processing by default\n- Opt-in SQLite summaries (zero raw PII saved)\n- SHA-256 embedding cache\n- `pytest` + `AppTest` + manual benchmark")
 

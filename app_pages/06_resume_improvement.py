@@ -5,6 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from core.advisor import analyze_resume_improvements
+from ui.components import render_progress_bar_card, render_wrapped_quote
 from ui.guidance import (
     render_demo_notice,
     render_instructions_box,
@@ -22,7 +23,7 @@ render_demo_notice()
 
 render_instructions_box(
     [
-        "Review each suggestion alongside the original line from your resume.",
+        "Review each suggestion alongside the exact original line from your resume.",
         "CareerLens never invents numbers, skills, or projects—fill in placeholders like [add your real outcome] using facts from your work.",
         "Tick the review checkbox on suggestions you plan to apply so you can track your edits cleanly.",
     ],
@@ -33,9 +34,10 @@ resume = st.session_state.get("resume_data")
 match = st.session_state.get("match_result")
 
 if resume is None:
-    st.warning("Please upload or paste a resume on the Resume Analyzer page first.", icon=":material/warning:")
-    if st.button("Open Resume Analyzer", type="primary"):
-        st.switch_page("app_pages/02_resume_analyzer.py")
+    with st.container(border=True):
+        st.warning("Please upload or paste a resume on the Resume Analyzer page first.", icon=":material/warning:")
+        if st.button("Open Resume Analyzer", type="primary", icon=":material/upload_file:"):
+            st.switch_page("app_pages/02_resume_analyzer.py")
     st.stop()
 
 suggestions = analyze_resume_improvements(resume, match_result=match)
@@ -46,11 +48,6 @@ if not suggestions:
         icon=":material/check_circle:",
     )
 else:
-    st.caption(
-        f"Found **{len(suggestions)}** grounded improvement suggestion(s) based on `{resume.filename}`. "
-        "Please verify every edit before updating your resume."
-    )
-
     @st.fragment
     def suggestion_review_list() -> None:
         categories = ["All", *sorted({s.category for s in suggestions})]
@@ -64,7 +61,14 @@ else:
 
         accepted = st.session_state.setdefault("accepted_suggestions", {})
         reviewed_count = sum(1 for s in suggestions if accepted.get(s.suggestion_id, False))
-        st.caption(f"Reviewed & approved by you: **{reviewed_count} / {len(suggestions)}**")
+        pct_reviewed = (reviewed_count / len(suggestions)) * 100.0 if suggestions else 0.0
+
+        render_progress_bar_card(
+            label=f"Suggestion Review Progress ({reviewed_count} / {len(suggestions)} approved)",
+            pct=pct_reviewed,
+            caption=f"Grounded in `{resume.filename}`. Verify every edit reflects your real experience before applying.",
+            color_hex="#10B981",
+        )
 
         for item in filtered:
             with st.container(border=True):
@@ -72,10 +76,10 @@ else:
                 col_orig, col_new = st.columns(2)
                 with col_orig:
                     st.markdown("**Original from your resume**")
-                    st.code(item.original_text, language=None)
+                    render_wrapped_quote(item.original_text)
                 with col_new:
                     st.markdown("**Suggested improvement**")
-                    st.info(item.suggested_improvement)
+                    st.info(item.suggested_improvement, icon=":material/auto_fix_high:")
 
                 st.caption(f"**Why this helps:** {item.reason}")
                 checked = st.checkbox(

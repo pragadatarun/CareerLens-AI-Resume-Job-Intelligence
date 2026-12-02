@@ -11,6 +11,7 @@ from ui.components import (
     get_session_store,
     render_animated_score_card,
     render_progress_bar_card,
+    render_wrapped_quote,
     try_get_model_safe,
 )
 from ui.guidance import (
@@ -23,8 +24,8 @@ from ui.guidance import (
 render_page_hero(
     title="Resume-Job Matching",
     purpose=(
-        "See how closely your resume matches each job requirement using Sentence-BERT semantic understanding "
-        "alongside exact resume evidence."
+        "See how closely your resume aligns with each job requirement using Sentence-BERT semantic understanding, "
+        "alongside exact resume evidence and a TF-IDF comparison."
     ),
     badge_text="Step 3 of 6 — Deep Learning Core",
 )
@@ -33,11 +34,11 @@ render_demo_notice()
 
 render_instructions_box(
     [
-        "Make sure both a resume and a job description are loaded.",
-        "Click 'Run AI Match Analysis' to compute semantic embeddings on CPU.",
-        "Read the plain-English summary first, then inspect which resume lines support each requirement.",
+        "Confirm that both your resume and target job description are loaded.",
+        "Click Run AI Match Analysis to compute Sentence-BERT embeddings on CPU.",
+        "Read the circular gauge & plain-English summary first, then inspect supporting evidence per requirement.",
     ],
-    example_tip="Alignment score shows text & skill overlap—it is NOT a hiring probability.",
+    example_tip="Alignment score measures text & skill overlap—it is NOT a hiring probability.",
 )
 
 resume = st.session_state.get("resume_data")
@@ -49,23 +50,24 @@ if resume is None or jd is None:
         missing_items.append("a resume")
     if jd is None:
         missing_items.append("a job description")
-    st.warning(f"Please add {' and '.join(missing_items)} before running the match analysis.", icon=":material/warning:")
-    col_a, col_b = st.columns(2)
-    with col_a:
-        if resume is None and st.button("Upload Resume", type="primary", width="stretch"):
-            st.switch_page("app_pages/02_resume_analyzer.py")
-    with col_b:
-        if jd is None and st.button("Add Job Description", type="primary", width="stretch"):
-            st.switch_page("app_pages/03_jd_analyzer.py")
+    with st.container(border=True):
+        st.warning(f"Please add {' and '.join(missing_items)} before running the match analysis.", icon=":material/warning:")
+        col_a, col_b = st.columns(2)
+        with col_a:
+            if resume is None and st.button("Upload Resume", type="primary", width="stretch", icon=":material/upload_file:"):
+                st.switch_page("app_pages/02_resume_analyzer.py")
+        with col_b:
+            if jd is None and st.button("Add Job Description", type="primary", width="stretch", icon=":material/work:"):
+                st.switch_page("app_pages/03_jd_analyzer.py")
     st.stop()
 
 with st.container(border=True):
     col_info, col_run = st.columns([2.5, 1], vertical_alignment="center")
     with col_info:
-        st.markdown(f"**Comparing:** `{resume.filename}` vs **{jd.job_title}**")
+        st.markdown(f"**:material/compare_arrows: Comparing:** `{resume.filename}` vs **{jd.job_title}**")
         st.caption(
             f"{len(resume.chunks)} resume chunk(s) against {len(jd.requirements)} job requirement(s). "
-            "Cached content hashes avoid recomputing unchanged embeddings."
+            "Cached SHA-256 hashes avoid recomputing unchanged embeddings."
         )
     with col_run:
         run_clicked = st.button("Run AI Match Analysis", key="run_match_btn", type="primary", width="stretch", icon=":material/hub:")
@@ -92,8 +94,8 @@ if match is None:
     st.info("Click **Run AI Match Analysis** above to generate your semantic match report.", icon=":material/play_circle:")
     st.stop()
 
-# 1. Top Plain-English Score Card + Sub-scores
-col_score, col_subs = st.columns([1.15, 1])
+# 1. Circular Gauge + Animated Sub-Score Bars
+col_score, col_subs = st.columns([1.2, 1])
 with col_score:
     render_animated_score_card(
         title=f"Overall Resume–Job Alignment ({match.job_title})",
@@ -102,40 +104,38 @@ with col_score:
         summary=f"{match.score_band.summary} {match.score_band.guidance}",
         color_token=match.score_band.color_token,
     )
+    st.caption(
+        "Important: Alignment scores measure resume-to-job text and skill overlap. "
+        "They are NOT predictions or probabilities of getting hired."
+    )
 
 with col_subs:
     render_progress_bar_card(
         label="Semantic Meaning Match (Sentence-BERT)",
         pct=match.semantic_score,
-        caption="Measures how closely your experience aligns in meaning, even with different phrasing.",
+        caption="Captures conceptual meaning even when wording differs from the job post.",
         color_hex="#22D3EE",
     )
     render_progress_bar_card(
         label="Verified Skill Coverage",
         pct=match.skill_score,
-        caption=f"{len(match.skill_gap.matched)} matched, {len(match.skill_gap.partial)} partial, {len(match.skill_gap.missing)} missing.",
+        caption=f"{len(match.skill_gap.matched)} matched · {len(match.skill_gap.partial)} partial · {len(match.skill_gap.missing)} missing",
         color_hex="#3B82F6",
     )
     render_progress_bar_card(
         label="Keyword-Only Baseline (TF-IDF)",
         pct=match.tfidf_baseline.document_similarity_pct,
-        caption="Classical exact-word overlap shown as a transparent comparison benchmark.",
+        caption="Classical exact-word overlap shown for transparent model comparison.",
         color_hex="#8B5CF6",
     )
 
-st.caption(
-    "Important: This score measures how well your resume text aligns with the job description. "
-    "It is NOT a prediction or probability of getting hired."
-)
-
-# 2. SBERT vs TF-IDF Comparison Chart + Requirement Breakdown Chart
+# 2. Visualizations: SBERT vs TF-IDF & Requirement Coverage
 col_c1, col_c2 = st.columns(2)
 with col_c1:
     with st.container(border=True):
         st.subheader("Deep Learning vs. Keyword Baseline", anchor=False)
         st.caption(
-            "Sentence-BERT understands meaning (e.g., 'RESTful web services' ≈ 'backend APIs'), "
-            "whereas TF-IDF only counts exact shared words."
+            "Sentence-BERT recognizes synonyms and context, whereas TF-IDF only counts exact shared words."
         )
         comp_df = pd.DataFrame(
             [
@@ -147,10 +147,10 @@ with col_c1:
         )
         chart = (
             alt.Chart(comp_df)
-            .mark_bar(cornerRadiusEnd=6)
+            .mark_bar(cornerRadiusEnd=7, height=24)
             .encode(
-                x=alt.X("Score (%):Q", scale=alt.Scale(domain=[0, 100])),
-                y=alt.Y("Method:N", sort=None, title=None),
+                x=alt.X("Score (%):Q", scale=alt.Scale(domain=[0, 100]), axis=alt.Axis(labelColor="#94A3B8", titleColor="#94A3B8", gridColor="rgba(148,163,184,0.12)")),
+                y=alt.Y("Method:N", sort=None, title=None, axis=alt.Axis(labelColor="#F8FAFC", labelLimit=180)),
                 color=alt.Color(
                     "Method:N",
                     legend=None,
@@ -158,14 +158,16 @@ with col_c1:
                 ),
                 tooltip=["Method", "Score (%)"],
             )
-            .properties(height=200)
+            .properties(height=205)
+            .configure_view(strokeWidth=0)
+            .configure(background="transparent")
         )
         st.altair_chart(chart, width="stretch")
 
 with col_c2:
     with st.container(border=True):
         st.subheader("Requirement coverage summary", anchor=False)
-        st.caption("How your resume aligns across each individual requirement in the job post.")
+        st.caption("Breakdown of every requirement extracted from the target job posting.")
         req_df = pd.DataFrame(
             [
                 {"Status": "Strong Match", "Count": len(match.strong_matches)},
@@ -175,31 +177,32 @@ with col_c2:
         )
         req_chart = (
             alt.Chart(req_df)
-            .mark_bar(cornerRadiusEnd=6)
+            .mark_arc(innerRadius=46, outerRadius=78)
             .encode(
-                x=alt.X("Status:N", sort=None, title=None),
-                y=alt.Y("Count:Q", title="Requirements"),
+                theta=alt.Theta("Count:Q"),
                 color=alt.Color(
                     "Status:N",
-                    legend=None,
                     scale=alt.Scale(
                         domain=["Strong Match", "Partial Match", "Missing / Weak"],
                         range=["#10B981", "#F59E0B", "#F43F5E"],
                     ),
+                    legend=alt.Legend(orient="right", labelColor="#F8FAFC", title=None),
                 ),
                 tooltip=["Status", "Count"],
             )
-            .properties(height=200)
+            .properties(height=205)
+            .configure_view(strokeWidth=0)
+            .configure(background="transparent")
         )
         st.altair_chart(req_chart, width="stretch")
 
 
-# 3. Fragment-isolated Requirement Evidence Explorer (no full-app rerun on filter click)
+# 3. Fragment-isolated Requirement Evidence Explorer
 @st.fragment
 def requirement_evidence_explorer() -> None:
     with st.container(border=True):
         st.subheader("Requirement-by-requirement evidence", anchor=False)
-        st.caption("Every match shows the exact snippet from your resume that supported it.")
+        st.caption("Every match links back to the exact section and snippet in your resume.")
         filter_choice = st.segmented_control(
             "Filter requirements",
             options=["All", "Strong", "Partial", "Missing"],
@@ -230,15 +233,13 @@ def requirement_evidence_explorer() -> None:
             with st.container(border=True):
                 st.markdown(f"{badge} **{req.requirement_text}** *{imp_label}*")
                 st.write(req.plain_explanation)
-                st.caption(
-                    f"Best matching resume section: **{req.best_resume_section.title()}** — "
-                    f"Evidence: \"{req.evidence_snippet}\""
-                )
+                st.caption(f"Best matching section: **{req.best_resume_section.title()}**")
+                render_wrapped_quote(req.evidence_snippet)
 
 
 requirement_evidence_explorer()
 
-# 4. Expandable Technical Explanation (Beginner-friendly separation)
+# 4. Expandable Technical Explanation
 with st.expander("How this score was calculated (Technical Details & CPU Timings)"):
     st.markdown(match.scoring_formula_note)
     st.markdown(
